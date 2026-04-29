@@ -1,0 +1,87 @@
+/* basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  background: #f0f0f0;
+}
+
+h1 {
+  margin-bottom: 16px;
+}
+
+/* filter input styling */
+#filterInput {
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  width: 260px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* container holds all the cards side by side */
+#card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* single card styles */
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 220px;
+  padding: 12px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+/* hover effect */
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* highlight class added on click */
+.card.highlighted {
+  border-color: #4a90e2;
+  background: #eaf2ff;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* link button inside card */
+.card a {
+  display: inline-block;
+  font-size: 13px;
+  color: #fff;
+  background: #4a90e2;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.card a:hover {
+  background: #357abd;
+}
