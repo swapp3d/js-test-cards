@@ -1,6 +1,6 @@
-// ─── 1) DATA OBJECTS ────────────────────────────────────────────────────────
+//1) DATA OBJECTS
 
-// array of card objects — each one represents a card on the page
+//array of card objects
 const cards = [
   {
     id: "1",
@@ -46,89 +46,89 @@ const cards = [
   },
 ];
 
-// log the full array so we can inspect it in the console
+//log the full array (can inspect in console)
 console.log("cards array:", cards);
 
 
-// ─── 2) RENDER CARDS DYNAMICALLY ────────────────────────────────────────────
+//2) RENDER CARDS DYNAMICALLY
 
-// grab the container div where cards will live
+//grab the div cont where cards will live
 const container = document.getElementById("card-container");
 
-// renders the given array of card objects into the container
+//renders the array of card objects into cont
 function renderCards(cardArray) {
-  // clear existing cards before re-rendering
+  //clear existing cards before re-rendering
   container.innerHTML = "";
 
-  // loop over every card object and build its html
+  //loop over every card object and build its html
   cardArray.forEach(function (cardData) {
-    // outer card wrapper
+    //outer card wrapper
     const card = document.createElement("div");
     card.classList.add("card");
     card.setAttribute("data-id", cardData.id);
 
-    // image
+    //image
     const img = document.createElement("img");
     img.src = cardData.imageUrl;
     img.alt = cardData.title;
 
-    // title
+    //title
     const title = document.createElement("h3");
     title.textContent = cardData.title;
 
-    // description
+    //desc
     const desc = document.createElement("p");
     desc.textContent = cardData.description;
 
-    // link button — only add it if the card has a link
+    //link button (only if the card has a link)
     const link = document.createElement("a");
     link.href = cardData.link || "#";
     link.textContent = "Open";
     link.target = "_blank";
 
-    // stop click on link from also triggering the card's click handler
+    //stop click on link from also triggering the card's click handler
     link.addEventListener("click", function (e) {
       e.stopPropagation();
     });
 
-    // ─── 3) EVENT LISTENERS ─────────────────────────────────────────────────
+    //3) EVENT LISTENERS
 
-    // clicking a card toggles highlight and logs which card was clicked
+    //clicking a card toggles highlight and logs which card was clicked
     card.addEventListener("click", function () {
-      // toggle the highlighted class on this card
+      //toggle the highlighted class on this card
       card.classList.toggle("highlighted");
       console.log("clicked card id:", cardData.id, "| title:", cardData.title);
       alert("You clicked: " + cardData.title);
     });
 
-    // append all child elements into the card div
+    //append all child elements into the card div
     card.appendChild(img);
     card.appendChild(title);
     card.appendChild(desc);
     card.appendChild(link);
 
-    // finally add the finished card into the page container
+    //add the finished card into the page container
     container.appendChild(card);
   });
 }
 
-// initial render — show all cards on page load
+//initial render show all cards on page load
 renderCards(cards);
 
 
-// ─── 4) ARRAY METHODS ───────────────────────────────────────────────────────
+//4) ARRAY METHODS
 
-// 🛠 reduce — count total characters across all card titles
+//reduce counts total characters across all card titles
 const totalTitleChars = cards.reduce(function (total, card) {
-  // add current card's title length to the running total
+  //add card's title to the total
   return total + card.title.length;
 }, 0);
 console.log("total characters in all titles:", totalTitleChars);
 
 
-// 🛠 sort — sort cards alphabetically by title (doesn't mutate original)
+//sort cards alphabetically by title
 const sortedCards = [...cards].sort(function (a, b) {
-  // compare the two titles alphabetically
+  //compare the two titles alphabetically
   if (a.title < b.title) return -1;
   if (a.title > b.title) return 1;
   return 0;
@@ -136,32 +136,32 @@ const sortedCards = [...cards].sort(function (a, b) {
 console.log("cards sorted by title:", sortedCards);
 
 
-// 🛠 filter — keep only cards whose description contains "JavaScript"
+//filter keeps only cards whose description contains "JavaScript"
 const jsCards = cards.filter(function (card) {
-  // check if the description includes the word we care about
+  //check if the description includes the word
   return card.description.includes("JavaScript");
 });
 console.log('cards with "JavaScript" in description:', jsCards);
 
 
-// 🛠 map — extract just the titles into a new array
+//map extracts just the titles into a new array
 const titles = cards.map(function (card) {
-  // return only the title field from each object
+  //return only the title field from each object
   return card.title;
 });
 console.log("all card titles:", titles);
 
 
-// ─── BONUS: live filter input ────────────────────────────────────────────────
+//BONUS:filter input
 
-// grab the search input
+//grab the search input
 const filterInput = document.getElementById("filterInput");
 
-// re-render cards that match what the user types
+//re-render cards that match what the user types
 filterInput.addEventListener("input", function () {
   const keyword = filterInput.value.toLowerCase();
 
-  // keep cards where title or description includes the typed keyword
+  //keep cards where title or description includes the typed keyword
   const filtered = cards.filter(function (card) {
     return (
       card.title.toLowerCase().includes(keyword) ||
